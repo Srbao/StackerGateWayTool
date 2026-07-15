@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>700</width><height>400</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing"><number>4</number></property>
+   <property name="leftMargin"><number>2</number></property>
+   <property name="topMargin"><number>2</number></property>
+   <property name="rightMargin"><number>2</number></property>
+   <property name="bottomMargin"><number>2</number></property>
+
+   <!-- 标题 -->
+   <item>
+    <widget class="QLabel" name="label_title">
+     <property name="text"><string>左排设备 (A面柜)</string></property>
+     <property name="styleSheet"><string>font-weight: bold; font-size: 14px; color: #1a73e8; padding: 4px;</string></property>
+    </widget>
+   </item>
+
+   <!-- 排级参数 -->
+   <item>
+    <widget class="QGroupBox" name="group_side_params">
+     <property name="title"><string>排级参数</string></property>
+     <layout class="QGridLayout" name="grid_side_params">
+      <property name="horizontalSpacing"><number>8</number></property>
+      <property name="verticalSpacing"><number>4</number></property>
+
+      <!-- Row 0: AB/BA | IP镜像 | IP映射模式 -->
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_ab"><property name="text"><string>AB/BA排布:</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="combo_ab">
+        <property name="maximumSize"><size><width>120</width><height>16777215</height></size></property>
+        <item><property name="text"><string>AB (左→右)</string></property></item>
+        <item><property name="text"><string>BA (右→左)</string></property></item>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="label_ipmirror"><property name="text"><string>IP镜像:</string></property></widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QCheckBox" name="check_ip_mirror"><property name="text"><string>启用</string></property></widget>
+      </item>
+      <item row="0" column="4">
+       <widget class="QLabel" name="label_ipmap"><property name="text"><string>IP映射模式:</string></property></widget>
+      </item>
+      <item row="0" column="5">
+       <widget class="QComboBox" name="combo_ipmap_mode">
+        <item><property name="text"><string>0-标准2x2偶数层</string></property></item>
+        <item><property name="text"><string>1-标准2x2奇数层</string></property></item>
+        <item><property name="text"><string>9-标准2x4库位基数层</string></property></item>
+       </widget>
+      </item>
+      <item row="0" column="6">
+       <spacer name="horizontalSpacer_0"><property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer>
+      </item>
+
+      <!-- Row 1: 起始列号 | 设备数 -->
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_col_base"><property name="text"><string>起始列号:</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="spin_col_base">
+        <property name="minimum"><number>1</number></property>
+        <property name="maximum"><number>99</number></property>
+        <property name="value"><number>3</number></property>
+        <property name="maximumSize"><size><width>130</width><height>16777215</height></size></property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="label_devcnt"><property name="text"><string>设备数:</string></property></widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QLabel" name="label_devcnt_val">
+        <property name="text"><string>0</string></property>
+        <property name="styleSheet"><string>font-weight: bold; color: #333;</string></property>
+       </widget>
+      </item>
+      <!-- row 1 col 4-5: 起始IP (由 Python 程序化添加) -->
+
+      <!-- Row 2: IO板总数 | 总列数 -->
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_iocnt"><property name="text"><string>IO板总数:</string></property></widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLabel" name="label_iocnt_val">
+        <property name="text"><string>0</string></property>
+        <property name="styleSheet"><string>font-weight: bold; color: #333;</string></property>
+       </widget>
+      </item>
+      <item row="2" column="2">
+       <widget class="QLabel" name="label_colcnt"><property name="text"><string>总列数:</string></property></widget>
+      </item>
+      <item row="2" column="3">
+       <widget class="QLabel" name="label_colcnt_val">
+        <property name="text"><string>0</string></property>
+        <property name="styleSheet"><string>font-weight: bold; color: #333;</string></property>
+       </widget>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+   <!-- 设备卡片列表（横向流式布局，由 Python 代码创建） -->
+   <item>
+    <widget class="QScrollArea" name="scroll_devices">
+     <property name="widgetResizable"><bool>true</bool></property>
+     <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+     <widget class="QWidget" name="scroll_widget">
+      <property name="geometry"><rect><x>0</x><y>0</y><width>680</width><height>200</height></rect></property>
+     </widget>
+    </widget>
+   </item>
+
+   <!-- 按钮区 -->
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_btns">
+     <item><widget class="QPushButton" name="btn_add"><property name="text"><string>+ 新增设备</string></property><property name="minimumHeight"><number>30</number></property></widget></item>
+     <item><widget class="QPushButton" name="btn_delete"><property name="text"><string>删除所有设备</string></property><property name="minimumHeight"><number>30</number></property></widget></item>
+     <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="btn_auto_ip"><property name="text"><string>自动分配IP</string></property><property name="minimumHeight"><number>30</number></property><property name="toolTip"><string>设置基地址后自动按列递增分配所有IO板IP</string></property></widget></item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+</ui>

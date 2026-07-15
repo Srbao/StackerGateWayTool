@@ -1,0 +1,141 @@
+﻿
+;;支持的数据类型:
+;;u8 ,无符号8bit数据
+;;s8,有符号8bit数据类型
+;;u16 ,无符号16bit数据
+;;s16,有符号16bit数据类型
+;;u32 ,无符号32bit数据
+;;s32,有符号32bit数据类型
+;;float,单精度浮点数，32bit
+
+;;page-x:
+;;参数按页划分，每页大小64byte，参数不够一页的，在转换时填充0xFF
+;;页按顺序递增，只是通讯的最小单位，一次发送x个page参数,页并无实际意义
+
+       ;;secx_name:
+;;参数段名字，可写可不写，
+
+;;secx_type:
+;;参数段类型，即转换文件时，按类型。解析后面的
+	;;secx_len:
+	;;参数长度，单位byte，长度/数据类型的长度=数值的个数，
+	;;secx_val：
+	;;参数数值，即需要下发配置值，按顺序转换val，打包数据，
+;;有多个数值的格式 secx_val=dat1#dat2#datn]；用#连接每个参数
+
+[page-1]
+;;sec1--基本配置
+;;mlu8 appType=11; 		//11 固定为堆垛机应用 11
+;;mlu8 rgv_cfg_mode=0;  //配置模式 目前未用，默认为0
+;;mlu8 rs485_0=3;       //uart配置0-9600 1-19200 2-38400 3 115200
+;;mlu8 rs485_1=3;       //uart配置0-9600 1-19200 2-38400 3 115200
+;;mlu8 u8_rsv*4=0;
+sec1_name=basecfg;
+sec1_type=u8;
+sec1_len=8;
+sec1_val=11#0#3#3#0#0#0#0;                                                                                                    
+
+;;sec2--左排配置
+;;mlu8 left_colum_cnt=6;     //左排列数量
+;;mlu8 left_row_cnt=3;		 //左排行数量
+;;mlu8 left_ip_mirror=0;	 //左排ip是否镜像(起始ip是最后一列的地址)
+;;mlu8 left_is_AB=1;	     //列号是否从左到右
+
+;;mlu8 left_ipmap_mode=1;	   //左排库位和IO板IP地址映射模型，0-标准2x2偶数层 1-标准2x2奇数层  9-标准2x4库位基数层
+;;mlu8 left_iobrd_cnt=6;	   //左排io板数量
+;;mlu8 left_colum_base=1;      //左排起始列号
+;;mlu8 left_colum_map_mode=0;  //左排列映射模式
+;;mlu8 u8_rsv*4=0;             //保留
+sec2_name=left_cfg;
+sec2_type=u8;
+sec2_len=12;   							  
+sec2_val=6#3#0#1#1#6#1#0#0#0#0#0;
+
+;;sec3--右排配置
+;;mlu8 right_colum_cnt=10;     //右排列数量,如果该排不启用的话，配置0即可
+;;mlu8 right_row_cnt=3;		 //右排行数量
+;;mlu8 right_ip_mirror=0;	 //右排ip是否镜像(ip是最后一列的地址)
+;;mlu8 right_is_AB=0;	     //列号是否从左到右
+
+;;mlu8 right_ipmap_mode=1;	   //右排库位和IO板IP地址映射模型，0-标准2x2偶数层 1-标准2x2奇数层  9-标准2x4库位基数层
+;;mlu8 right_iobrd_cnt=10;	   //右排io板数量
+;;mlu8 right_colum_base=1;      //右排起始列号
+;;mlu8 right_colum_map_mode=0;  //右排列映射模式
+;;mlu8 u8_rsv*4=0;	
+sec3_name=right_cfg;
+sec3_type=u8;
+sec3_len=12;   							  
+sec3_val=10#3#0#0#1#10#1#0#0#0#0#0;
+
+;;sec4--ip基地址配置
+;;mlu32 left_ip_base; //左排ip基地址
+;;mlu32 left_ip_base; //右排ip基地址
+sec4_name=base_ip;
+sec4_type=u8;
+sec4_len=8;
+sec4_val=192#168#0#120#192#168#0#126;
+
+;;sec5--io板强制屏蔽
+;;mlu8 mask_iobrd_cnt=0; //屏蔽IO板数量
+;;mlu8 u8_rsv*3=0;	
+sec5_name=mask_iobrd;
+sec5_type=u8;
+sec5_len=4;
+sec5_val=0#0#0#0;
+
+sec6_name=u8_reserv;
+sec6_type=u8;
+sec6_len=20;
+sec6_val=0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0;
+
+[page-2]
+;;sec1--mask_iobrd_cfg0
+sec1_name=mask_iobrd_idxs_group0;
+sec1_type=u8;
+sec1_len=16;
+sec1_val=0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0
+
+;;sec2--mask_iobrd_cfg1
+sec2_name=mask_iobrd_idxs_group1;
+sec2_type=u8;
+sec2_len=16;
+sec2_val=0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0
+
+;;sec3--mask_iobrd_cfg2
+sec3_name=mask_iobrd_idxs_group2;
+sec3_type=u8;
+sec3_len=16;
+sec3_val=0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0
+
+;;sec4--mask_iobrd_cfg3
+sec4_name=mask_iobrd_idxs_group3;
+sec4_type=u8;
+sec4_len=16;
+sec4_val=0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0
+
+[page-3]
+;;sec1--保留
+sec1_name=page_rsvd;
+sec1_type=u32;
+sec1_len=64;
+sec1_val=0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0
+
+[page-4]
+;;sec1--保留
+sec1_name=page_rsvd;
+sec1_type=u32;
+sec1_len=64;
+sec1_val=0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0
+
+[page-5]
+;;sec1--保留
+sec1_name=page_rsvd;
+sec1_type=u32;
+sec1_len=56;
+sec1_val=0#0#0#0#0#0#0#0#0#0#0#0#0#0
+
+;;sec2--结束标志
+sec2_name=endflag;
+sec2_type=u32;
+sec2_len=8;
+sec2_val=123456#654321

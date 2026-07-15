@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Dialog</class>
+ <widget class="QDialog" name="Dialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>340</width><height>200</height></rect>
+  </property>
+  <property name="windowTitle"><string>设备参数</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing"><number>8</number></property>
+   <item>
+    <widget class="QGroupBox" name="groupBox">
+     <property name="title"><string>设备参数</string></property>
+     <layout class="QGridLayout" name="gridLayout_form">
+      <property name="horizontalSpacing"><number>10</number></property>
+      <property name="verticalSpacing"><number>8</number></property>
+
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_start_col"><property name="text"><string>起始列号：</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="spin_start_col">
+        <property name="minimum"><number>1</number></property>
+        <property name="maximum"><number>99</number></property>
+        <property name="value"><number>1</number></property>
+       </widget>
+      </item>
+
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_layers"><property name="text"><string>层数：</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="spin_layers">
+        <property name="minimum"><number>1</number></property>
+        <property name="maximum"><number>10</number></property>
+        <property name="value"><number>3</number></property>
+       </widget>
+      </item>
+
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_layers_per_io"><property name="text"><string>每IO板层数：</string></property></widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QSpinBox" name="spin_layers_per_io">
+        <property name="minimum"><number>1</number></property>
+        <property name="maximum"><number>10</number></property>
+        <property name="value"><number>2</number></property>
+        <property name="toolTip"><string>一个IO板管理几层，通常为2</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+</ui>

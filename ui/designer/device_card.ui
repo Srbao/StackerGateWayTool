@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>650</width><height>80</height></rect>
+  </property>
+  <property name="minimumHeight"><number>80</number></property>
+  <property name="maximumHeight"><number>120</number></property>
+  <property name="styleSheet"><string>QWidget#Form { background-color: #ffffff; border: 1px solid #c0c0c0; border-radius: 6px; padding: 4px; }
+QWidget#Form:hover { border: 2px solid #1a73e8; }</string></property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <property name="spacing"><number>10</number></property>
+   <property name="leftMargin"><number>10</number></property>
+   <property name="topMargin"><number>6</number></property>
+   <property name="rightMargin"><number>10</number></property>
+   <property name="bottomMargin"><number>6</number></property>
+
+   <!-- 设备序号/图标 -->
+   <item>
+    <widget class="QLabel" name="label_seq">
+     <property name="minimumSize"><size><width>36</width><height>36</height></size></property>
+     <property name="maximumSize"><size><width>36</width><height>36</height></size></property>
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+     <property name="styleSheet"><string>font-size: 16px; font-weight: bold; color: white; background-color: #1a73e8; border-radius: 18px;</string></property>
+    </widget>
+   </item>
+
+   <!-- 设备基本信息 -->
+   <item>
+    <layout class="QVBoxLayout" name="verticalLayout_info">
+     <property name="spacing"><number>4</number></property>
+     <item>
+      <widget class="QLabel" name="label_device_name">
+       <property name="text"><string>化成机1# (设备1、2列)</string></property>
+       <property name="styleSheet"><string>font-weight: bold; font-size: 13px;</string></property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_detail">
+       <item><widget class="QLabel" name="label_col"><property name="text"><string>列: 1-2</string></property></widget></item>
+       <item><widget class="QLabel" name="label_layers"><property name="text"><string>层数: 3</string></property></widget></item>
+       <item><widget class="QLabel" name="label_io_count"><property name="text"><string>IO板: 2</string></property></widget></item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+
+   <!-- IO板IP列表 -->
+   <item>
+    <layout class="QVBoxLayout" name="verticalLayout_ips">
+     <property name="spacing"><number>2</number></property>
+     <item>
+      <widget class="QLabel" name="label_ip_title">
+       <property name="text"><string>IO板IP：</string></property>
+       <property name="styleSheet"><string>color: #666;</string></property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_ip_inputs">
+       <property name="spacing"><number>4</number></property>
+      </layout>
+     </item>
+    </layout>
+   </item>
+
+   <!-- 操作按钮 -->
+   <item>
+    <layout class="QVBoxLayout" name="verticalLayout_actions">
+     <item><widget class="QPushButton" name="btn_edit"><property name="text"><string>编辑</string></property><property name="maximumSize"><size><width>60</width><height>30</height></size></property></widget></item>
+     <item><widget class="QPushButton" name="btn_delete"><property name="text"><string>删除</string></property><property name="maximumSize"><size><width>60</width><height>30</height></size></property></widget></item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+</ui>

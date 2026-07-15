@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1400</width><height>900</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>堆垛机互锁工装配置工具</string>
+  </property>
+  <property name="minimumSize">
+   <size><width>1000</width><height>700</height></size>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
+    <property name="spacing"><number>4</number></property>
+    <property name="leftMargin"><number>8</number></property>
+    <property name="topMargin"><number>8</number></property>
+    <property name="rightMargin"><number>8</number></property>
+    <property name="bottomMargin"><number>8</number></property>
+
+    <!-- 产线信息 -->
+    <item><widget class="QWidget" name="widget_project" native="true"/></item>
+
+    <!-- RS485 + 全局设置 (产线和设备之间) -->
+    <item><widget class="QWidget" name="widget_settings" native="true"/></item>
+
+    <!-- 左排设备 -->
+    <item><widget class="QWidget" name="widget_left" native="true"/></item>
+
+    <!-- 堆垛机取料方向 -->
+    <item>
+     <widget class="QFrame" name="frame_flow_direction">
+      <property name="minimumHeight"><number>36</number></property>
+      <property name="maximumHeight"><number>36</number></property>
+      <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <property name="styleSheet"><string>QFrame#frame_flow_direction { background-color: #e8f4fd; border: 1px solid #b8d4f0; border-radius: 6px; }</string></property>
+      <layout class="QHBoxLayout" name="horizontalLayout_flow">
+       <property name="spacing"><number>10</number></property>
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>4</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <property name="bottomMargin"><number>4</number></property>
+       <item><widget class="QLabel" name="label_flow_title"><property name="text"><string>堆垛机取料方向:</string></property><property name="styleSheet"><string>font-weight: bold;</string></property></widget></item>
+       <item><widget class="QComboBox" name="combo_flow_direction"><property name="minimumWidth"><number>120</number></property><item><property name="text"><string>左 → 右</string></property></item><item><property name="text"><string>右 → 左</string></property></item></widget></item>
+       <item><widget class="QLabel" name="label_flow_arrow"><property name="text"><string>──▶──▶──▶──▶─</string></property><property name="styleSheet"><string>font-size: 14px; font-weight: bold; color: #4CAF50;</string></property></widget></item>
+       <item><spacer name="horizontalSpacer_flow"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- 右排设备 -->
+    <item><widget class="QWidget" name="widget_right" native="true"/></item>
+
+    <!-- 底部导出按钮 -->
+    <item><layout class="QHBoxLayout" name="horizontalLayout_bottom"/></item>
+
+   </layout>
+  </widget>
+
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry"><rect><x>0</x><y>0</y><width>1200</width><height>22</height></rect></property>
+   <widget class="QMenu" name="menu_file"><property name="title"><string>文件(&amp;F)</string></property><addaction name="action_export"/><addaction name="action_exit"/></widget>
+   <widget class="QMenu" name="menu_help"><property name="title"><string>帮助(&amp;H)</string></property><addaction name="action_changelog"/><addaction name="action_about"/></widget>
+   <addaction name="menu_file"/><addaction name="menu_help"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+
+  <action name="action_export"><property name="text"><string>导出配置(&amp;E)</string></property><property name="shortcut"><string>Ctrl+E</string></property></action>
+  <action name="action_exit"><property name="text"><string>退出(&amp;X)</string></property><property name="shortcut"><string>Alt+F4</string></property></action>
+  <action name="action_about"><property name="text"><string>关于(&amp;A)</string></property></action>
+  <action name="action_changelog"><property name="text"><string>版本发布记录(&amp;C)</string></property></action>
+ </widget>
+</ui>
