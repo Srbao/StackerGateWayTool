@@ -164,6 +164,7 @@ def import_attri(filepath: str) -> dict:
     sec1_parts = sec1.split("#")
     rs485_0 = int(sec1_parts[2]) if len(sec1_parts) > 2 else 3
     rs485_1 = int(sec1_parts[3]) if len(sec1_parts) > 3 else 3
+    issync_stacker_reg = int(sec1_parts[4]) if len(sec1_parts) > 4 else 0
 
     # ── 解析 sec2 (左排配置) ──
     sec2 = _parse_sec_val(content, "sec2")
@@ -182,6 +183,9 @@ def import_attri(filepath: str) -> dict:
         left_iobrd_cnt = int(sec2_parts[5])
         left_cfg.column_base = int(sec2_parts[6])
         left_cfg.colum_map_mode = int(sec2_parts[7]) if len(sec2_parts) > 7 else 0
+        # 跳空列参数（colum_map_mode 非 0 时有效）
+        left_cfg.insert_colum_idx = int(sec2_parts[8]) if len(sec2_parts) > 8 else 0
+        left_cfg.insert_colum_num = int(sec2_parts[9]) if len(sec2_parts) > 9 else 0
 
         # 自动生成左排设备
         left_cfg.devices = _generate_devices(
@@ -202,6 +206,9 @@ def import_attri(filepath: str) -> dict:
         right_iobrd_cnt = int(sec3_parts[5])
         right_cfg.column_base = int(sec3_parts[6])
         right_cfg.colum_map_mode = int(sec3_parts[7]) if len(sec3_parts) > 7 else 0
+        # 跳空列参数（colum_map_mode 非 0 时有效）
+        right_cfg.insert_colum_idx = int(sec3_parts[8]) if len(sec3_parts) > 8 else 0
+        right_cfg.insert_colum_num = int(sec3_parts[9]) if len(sec3_parts) > 9 else 0
 
         # 自动生成右排设备
         right_cfg.devices = _generate_devices(
@@ -234,6 +241,7 @@ def import_attri(filepath: str) -> dict:
         "filename": basename,
         "rs485_0": rs485_0,
         "rs485_1": rs485_1,
+        "issync_stacker_reg": issync_stacker_reg,
         "mask_iobrd_count": mask_iobrd_count,
         "mask_iobrd_idxs": mask_iobrd_idxs,
         "left_config": left_cfg,

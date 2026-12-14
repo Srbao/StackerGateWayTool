@@ -39,12 +39,14 @@ class SettingsPanel(QWidget):
         cfg = GlobalConfig()
         cfg.rs485_0 = self.ui.combo_rs485_0.currentIndex()
         cfg.rs485_1 = self.ui.combo_rs485_1.currentIndex()
+        cfg.issync_stacker_reg = 1 if self.ui.chk_sync_stacker.isChecked() else 0
         cfg.mask_iobrd_idxs = list(self._mask_iobrd_idxs)
         return cfg
 
     def set_global_config(self, cfg: GlobalConfig):
         self.ui.combo_rs485_0.setCurrentIndex(cfg.rs485_0)
         self.ui.combo_rs485_1.setCurrentIndex(cfg.rs485_1)
+        self.ui.chk_sync_stacker.setChecked(bool(getattr(cfg, "issync_stacker_reg", 0)))
         self._mask_iobrd_idxs = list(cfg.mask_iobrd_idxs) if hasattr(cfg, 'mask_iobrd_idxs') else []
         self._update_spin()
 

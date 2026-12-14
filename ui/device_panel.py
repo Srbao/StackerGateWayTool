@@ -38,6 +38,9 @@ class DevicePanel(QWidget):
         self.ui.check_ip_mirror.stateChanged.connect(self._on_param)
         self.ui.combo_ipmap_mode.currentIndexChanged.connect(self._on_param)
         self.ui.spin_col_base.valueChanged.connect(self._on_param)
+        self.ui.combo_col_map_mode.currentIndexChanged.connect(self._on_param)
+        self.ui.spin_insert_col_idx.valueChanged.connect(self._on_param)
+        self.ui.spin_insert_col_num.valueChanged.connect(self._on_param)
 
         self.ui.btn_add.clicked.connect(self._on_add)
 
@@ -108,6 +111,11 @@ class DevicePanel(QWidget):
             self._last_column_base = new_base
         self._config.column_base = new_base
 
+        # 列映射模式与跳空列参数
+        self._config.colum_map_mode = self.ui.combo_col_map_mode.currentIndex()
+        self._config.insert_colum_idx = self.ui.spin_insert_col_idx.value()
+        self._config.insert_colum_num = self.ui.spin_insert_col_num.value()
+
         self._refresh_labels()
         if delta != 0:
             self._rebuild()
@@ -128,6 +136,15 @@ class DevicePanel(QWidget):
         self._last_column_base = c.column_base
         self.ui.combo_ab.blockSignals(False)
         self.ui.check_ip_mirror.blockSignals(False)
+        self.ui.combo_col_map_mode.blockSignals(True)
+        self.ui.combo_col_map_mode.setCurrentIndex(c.colum_map_mode if c.colum_map_mode in (0, 1) else 0)
+        self.ui.combo_col_map_mode.blockSignals(False)
+        self.ui.spin_insert_col_idx.blockSignals(True)
+        self.ui.spin_insert_col_idx.setValue(min(255, max(0, c.insert_colum_idx)))
+        self.ui.spin_insert_col_idx.blockSignals(False)
+        self.ui.spin_insert_col_num.blockSignals(True)
+        self.ui.spin_insert_col_num.setValue(min(255, max(0, c.insert_colum_num)))
+        self.ui.spin_insert_col_num.blockSignals(False)
 
     def _rebuild(self):
         layout = self._flow_layout

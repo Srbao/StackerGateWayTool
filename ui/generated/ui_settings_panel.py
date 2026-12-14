@@ -51,6 +51,9 @@ class Ui_Form(object):
         self.btn_edit_mask = QtWidgets.QPushButton(Form)
         self.btn_edit_mask.setObjectName("btn_edit_mask")
         self.horizontalLayout_global.addWidget(self.btn_edit_mask)
+        self.chk_sync_stacker = QtWidgets.QCheckBox(Form)
+        self.chk_sync_stacker.setObjectName("chk_sync_stacker")
+        self.horizontalLayout_global.addWidget(self.chk_sync_stacker)
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.horizontalLayout_global.addItem(spacerItem)
 
@@ -72,3 +75,5 @@ class Ui_Form(object):
         self.combo_rs485_1.setItemText(3, _translate("Form", "3-115200"))
         self.label_mask.setText(_translate("Form", "屏蔽IO板:"))
         self.btn_edit_mask.setText(_translate("Form", "编辑屏蔽"))
+        self.chk_sync_stacker.setToolTip(_translate("Form", "issync_stacker_reg: 是否同步从 stacker 获得的信号 0-不同步 1-同步"))
+        self.chk_sync_stacker.setText(_translate("Form", "同步Stacker信号"))

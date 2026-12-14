@@ -103,6 +103,43 @@
        </widget>
       </item>
 
+      <!-- Row 3: 列映射模式 | 跳空首列 | 跳空列数 -->
+      <item row="3" column="0">
+       <widget class="QLabel" name="label_col_map_mode"><property name="text"><string>列映射模式:</string></property></widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QComboBox" name="combo_col_map_mode">
+        <property name="maximumSize"><size><width>120</width><height>16777215</height></size></property>
+        <property name="toolTip"><string>0-列号连续 1-插入工装架子(由跳空首列和跳空列数决定)</string></property>
+        <item><property name="text"><string>0-列号连续</string></property></item>
+        <item><property name="text"><string>1-插入工装架子</string></property></item>
+       </widget>
+      </item>
+      <item row="3" column="2">
+       <widget class="QLabel" name="label_insert_col_idx"><property name="text"><string>跳空首列:</string></property></widget>
+      </item>
+      <item row="3" column="3">
+       <widget class="QSpinBox" name="spin_insert_col_idx">
+        <property name="minimum"><number>0</number></property>
+        <property name="maximum"><number>255</number></property>
+        <property name="value"><number>0</number></property>
+        <property name="maximumSize"><size><width>60</width><height>16777215</height></size></property>
+        <property name="toolTip"><string>列映射模式非0有效,指示跳空的首个列号</string></property>
+       </widget>
+      </item>
+      <item row="3" column="4">
+       <widget class="QLabel" name="label_insert_col_num"><property name="text"><string>跳空列数:</string></property></widget>
+      </item>
+      <item row="3" column="5">
+       <widget class="QSpinBox" name="spin_insert_col_num">
+        <property name="minimum"><number>0</number></property>
+        <property name="maximum"><number>255</number></property>
+        <property name="value"><number>0</number></property>
+        <property name="maximumSize"><size><width>60</width><height>16777215</height></size></property>
+        <property name="toolTip"><string>列映射模式非0有效,指示跳空列数量</string></property>
+       </widget>
+      </item>
+
      </layout>
     </widget>
    </item>

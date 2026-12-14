@@ -16,6 +16,7 @@
    <item><widget class="QLabel" name="label_mask"><property name="text"><string>屏蔽IO板:</string></property></widget></item>
    <item><widget class="QSpinBox" name="spin_mask_count"><property name="minimum"><number>0</number></property><property name="maximum"><number>99</number></property><property name="readOnly"><bool>true</bool></property></widget></item>
    <item><widget class="QPushButton" name="btn_edit_mask"><property name="text"><string>编辑屏蔽</string></property></widget></item>
+   <item><widget class="QCheckBox" name="chk_sync_stacker"><property name="toolTip"><string>issync_stacker_reg: 是否同步从 stacker 获得的信号 0-不同步 1-同步</string></property><property name="text"><string>同步Stacker信号</string></property></widget></item>
    <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
   </layout>
  </widget>

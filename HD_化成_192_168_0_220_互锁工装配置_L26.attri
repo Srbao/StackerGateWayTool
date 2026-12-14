@@ -44,8 +44,11 @@ sec1_val=11#0#3#3#0#0#0#0;
 ;;mlu8 left_ipmap_mode=1;	   //左排库位和IO板IP地址映射模型，0-标准2x2偶数层 1-标准2x2奇数层  9-标准2x4库位基数层
 ;;mlu8 left_iobrd_cnt=6;	   //左排io板数量
 ;;mlu8 left_colum_base=1;      //左排起始列号
-;;mlu8 left_colum_map_mode=0;  //左排列映射模式
-;;mlu8 u8_rsv*4=0;             //保留
+;;mlu8 left_colum_map_mode;	//左排列映射模式，用于应对一些项目中，堆垛机管理的列号不连续的问题。 0-列号连续 1-插入工装架子,具体由left_insert_colum_idx和left_insert_colum_num决定
+
+;;mlu8 left_insert_colum_idx; //left_colum_map_mode非0有效,指示左排跳空首列列号(现场跳空的首个列号)
+;;mlu8 left_insert_colum_num; //left_colum_map_mode非0有效,指示左排跳空列数量
+;;mlu8 u8_rsv[2];	
 sec2_name=left_cfg;
 sec2_type=u8;
 sec2_len=12;   							  
@@ -61,7 +64,11 @@ sec2_val=6#3#0#1#1#6#1#0#0#0#0#0;
 ;;mlu8 right_iobrd_cnt=10;	   //右排io板数量
 ;;mlu8 right_colum_base=1;      //右排起始列号
 ;;mlu8 right_colum_map_mode=0;  //右排列映射模式
-;;mlu8 u8_rsv*4=0;	
+
+;;mlu8 right_colum_map_mode;	//右排列映射模式，用于应对一些项目中，堆垛机管理的列号不连续的问题。 0-列号连续 1-插入工装架子,具体由left_insert_colum_idx和left_insert_colum_num决定
+;;mlu8 right_insert_colum_idx; //left_colum_map_mode非0有效,指示左排跳空首列列号(现场跳空的首个列号)
+;;mlu8 right_insert_colum_num; //left_colum_map_mode非0有效,指示左排跳空列数量
+;;mlu8 u8_rsv[2];	
 sec3_name=right_cfg;
 sec3_type=u8;
 sec3_len=12;   							  

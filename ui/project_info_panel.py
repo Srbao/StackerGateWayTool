@@ -13,7 +13,8 @@ class ProjectInfoPanel(QWidget):
     import_clicked = pyqtSignal()      # 导入按钮点击
     export_clicked = pyqtSignal()      # 导出按钮点击
     save_as_clicked = pyqtSignal()     # 另存为按钮点击
-    reset_clicked = pyqtSignal()       # 重置按钮点击
+    open_folder_clicked = pyqtSignal()  # 打开所在文件夹按钮点击
+    copy_file_clicked = pyqtSignal()    # 复制当前文件按钮点击
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -33,7 +34,7 @@ class ProjectInfoPanel(QWidget):
         self.combo_configs.lineEdit().setPlaceholderText("输入配置文件名（如 L26_化成_192.168.0.220）")
 
         # ── 导入 / 导出按钮 ──
-        self.btn_import = QPushButton("导入配置")
+        self.btn_import = QPushButton("导入")
         self.btn_import.setStyleSheet(
             "QPushButton{background:#1a73e8;color:white;border-radius:3px;padding:4px 14px}"
             "QPushButton:hover{background:#1557b0}"
@@ -41,7 +42,7 @@ class ProjectInfoPanel(QWidget):
         )
         self.btn_import.clicked.connect(self.import_clicked.emit)
 
-        self.btn_export = QPushButton("导出配置")
+        self.btn_export = QPushButton("保存")
         self.btn_export.setStyleSheet(
             "QPushButton{background:#4CAF50;color:white;border-radius:3px;padding:4px 14px}"
             "QPushButton:hover{background:#45a049}"
@@ -58,22 +59,23 @@ class ProjectInfoPanel(QWidget):
         )
         self.btn_save_as.clicked.connect(self.save_as_clicked.emit)
 
-        # ── 重置按钮 ──
-        self.btn_reset = QPushButton("重置")
-        self.btn_reset.setStyleSheet(
-            "QPushButton{background:#f44336;color:white;border-radius:3px;padding:4px 14px}"
-            "QPushButton:hover{background:#d32f2f}"
-            "QPushButton:pressed{background:#b71c1c}"
-        )
-        self.btn_reset.clicked.connect(self.reset_clicked.emit)
+        # ── 打开所在文件夹 / 复制当前文件按钮 ──
+        self.btn_open_folder = QPushButton("打开所在文件夹")
+        self.btn_open_folder.setToolTip("在文件管理器中打开当前配置文件所在目录")
+        self.btn_open_folder.clicked.connect(self.open_folder_clicked.emit)
 
-        # 插入到布局中（label → combo → import → export → save_as → reset，spacer 在最后）
+        self.btn_copy_file = QPushButton("复制当前文件")
+        self.btn_copy_file.setToolTip("将当前配置文件复制到剪贴板（可粘贴到其他文件夹）")
+        self.btn_copy_file.clicked.connect(self.copy_file_clicked.emit)
+
+        # 插入到布局中（label → combo → import → export → save_as，spacer 在最后）
         layout = self.ui.horizontalLayout
         layout.insertWidget(1, self.combo_configs)
         layout.insertWidget(2, self.btn_import)
         layout.insertWidget(3, self.btn_export)
         layout.insertWidget(4, self.btn_save_as)
-        layout.insertWidget(5, self.btn_reset)
+        layout.insertWidget(5, self.btn_open_folder)
+        layout.insertWidget(6, self.btn_copy_file)
 
     # ── 公开接口 ──
     def get_filename(self) -> str:

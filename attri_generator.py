@@ -51,7 +51,7 @@ def _side_cfg_to_sec(name: str, side: str, cfg: SideConfig) -> str:
     sec_val = (
         f"{cols}#{rows}#{mirror}#{is_ab}#"
         f"{cfg.ipmap_mode}#{iobrd_cnt}#{cfg.column_base}#{cfg.colum_map_mode}#"
-        f"0#0#0#0"
+        f"{cfg.insert_colum_idx}#{cfg.insert_colum_num}#0#0"
     )
 
     comment = f";;mlu8 {side}_colum_cnt={cols};     //{side}排列数量\n"
@@ -64,8 +64,20 @@ def _side_cfg_to_sec(name: str, side: str, cfg: SideConfig) -> str:
     )
     comment += f";;mlu8 {side}_iobrd_cnt={iobrd_cnt};\t   //{side}排io板数量\n"
     comment += f";;mlu8 {side}_colum_base={cfg.column_base};      //{side}排起始列号\n"
-    comment += f";;mlu8 {side}_colum_map_mode={cfg.colum_map_mode};  //{side}排列映射模式\n"
-    comment += ";;mlu8 u8_rsv*4=0;             //保留\n"
+    comment += (
+        f";;mlu8 {side}_colum_map_mode={cfg.colum_map_mode};  "
+        f"//{side}排列映射模式，用于应对一些项目中，堆垛机管理的列号不连续的问题。 "
+        f"0-列号连续 1-插入工装架子,具体由{side}_insert_colum_idx和{side}_insert_colum_num决定\n"
+    )
+    comment += (
+        f";;mlu8 {side}_insert_colum_idx={cfg.insert_colum_idx}; "
+        f"//{side}_colum_map_mode非0有效,指示{side}排跳空首列列号(现场跳空的首个列号)\n"
+    )
+    comment += (
+        f";;mlu8 {side}_insert_colum_num={cfg.insert_colum_num}; "
+        f"//{side}_colum_map_mode非0有效,指示{side}排跳空列数量\n"
+    )
+    comment += ";;mlu8 u8_rsv[2]=0;             //保留\n"
 
     lines = [
         comment.rstrip(),
@@ -146,8 +158,10 @@ def generate_attri(
     sec1_base_val = (
         f"{global_cfg.app_type}#{global_cfg.rgv_cfg_mode}#"
         f"{global_cfg.rs485_0}#{global_cfg.rs485_1}#"
-        f"0#0#0#0"
+        f"{global_cfg.issync_stacker_reg}#0#0#0"
     )
+
+    sync_flag = 1 if global_cfg.issync_stacker_reg else 0
 
     sec1 = f"""\
 ;;sec1--基本配置
@@ -155,7 +169,8 @@ def generate_attri(
 ;;mlu8 rgv_cfg_mode={global_cfg.rgv_cfg_mode};  //配置模式 目前未用，默认为0
 ;;mlu8 rs485_0={global_cfg.rs485_0};       //uart配置0-9600 1-19200 2-38400 3 115200
 ;;mlu8 rs485_1={global_cfg.rs485_1};       //uart配置0-9600 1-19200 2-38400 3 115200
-;;mlu8 u8_rsv*4=0;
+;;mlu8 issync_stacker_reg={sync_flag};     //是否同步从stacker获得的信号 0-不同步 1-同步
+;;mlu8 u8_rsv*3=0;
 sec1_name=basecfg;
 sec1_type=u8;
 sec1_len=8;

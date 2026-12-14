@@ -2,9 +2,10 @@
 
 import os
 from PyQt5.QtWidgets import (
-    QMainWindow, QVBoxLayout, QFileDialog, QMessageBox,
+    QMainWindow, QVBoxLayout, QFileDialog, QMessageBox, QApplication,
 )
-from PyQt5.QtCore import Qt, QSettings
+from PyQt5.QtCore import Qt, QSettings, QUrl, QMimeData
+from PyQt5.QtGui import QDesktopServices
 from ui.generated.ui_main_window import Ui_MainWindow
 from ui.project_info_panel import ProjectInfoPanel
 from ui.device_panel import DevicePanel
@@ -66,7 +67,8 @@ class MainWindow(QMainWindow):
         self._project_panel.import_clicked.connect(self._on_import)
         self._project_panel.export_clicked.connect(self._on_export)
         self._project_panel.save_as_clicked.connect(self._on_save_as)
-        self._project_panel.reset_clicked.connect(self._on_reset)
+        self._project_panel.open_folder_clicked.connect(self._on_open_folder)
+        self._project_panel.copy_file_clicked.connect(self._on_copy_file)
         self._project_panel.config_selected.connect(self._on_config_selected)
 
         # menu actions
@@ -137,6 +139,9 @@ class MainWindow(QMainWindow):
             )
             self._settings_panel.ui.combo_rs485_1.setCurrentIndex(
                 data["rs485_1"] if 0 <= data["rs485_1"] < 4 else 3
+            )
+            self._settings_panel.ui.chk_sync_stacker.setChecked(
+                bool(data.get("issync_stacker_reg", 0))
             )
             self._settings_panel._mask_iobrd_idxs = data.get("mask_iobrd_idxs", [])
             self._settings_panel._update_spin()
@@ -259,41 +264,29 @@ class MainWindow(QMainWindow):
         except Exception as e:
             QMessageBox.critical(self, "错误", str(e))
 
-    def _on_reset(self):
-        """重置所有设备卡片和参数为首次打开默认状态"""
-        from models import SideConfig, GlobalConfig
-
-        # 确认对话框
-        reply = QMessageBox.question(
-            self, "确认重置",
-            "确定要重置所有配置吗？\n所有设备卡片将被清除，参数恢复默认值。",
-            QMessageBox.Yes | QMessageBox.No,
-            QMessageBox.No
-        )
-        if reply != QMessageBox.Yes:
+    # ------------------------------------------------------------------ #
+    #  当前文件操作（打开所在文件夹 / 复制当前文件）
+    # ------------------------------------------------------------------ #
+    def _on_open_folder(self):
+        """在文件管理器中打开当前配置文件所在目录"""
+        if not self._current_config_path or not os.path.isfile(self._current_config_path):
+            QMessageBox.information(self, "提示", "当前没有已加载的配置文件。")
             return
+        folder = os.path.dirname(self._current_config_path)
+        QDesktopServices.openUrl(QUrl.fromLocalFile(folder))
+        self.ui.statusbar.showMessage(f"已打开文件夹: {folder}", 5000)
 
-        # 重置左右排设备面板（空设备列表）
-        self._left_panel.set_config(SideConfig("left"))
-        self._right_panel.set_config(SideConfig("right"))
-
-        # 重置全局设置（RS485=3、mask=0）
-        default_gc = GlobalConfig()
-        self._settings_panel.set_global_config(default_gc)
-        self._settings_panel.set_mask_configs(
-            self._left_panel.config, self._right_panel.config
-        )
-
-        # 重置文件名为默认值
-        self._project_panel.set_filename("互锁工装配置文件")
-        self._project_panel.combo_configs.setEnabled(False)
-
-        # 清除路径记忆
-        self._current_config_path = ""
-        self._last_config_dir = ""
-        self._settings.setValue("lastConfigFile", "")
-
-        self.ui.statusbar.showMessage("已重置所有配置", 5000)
+    def _on_copy_file(self):
+        """将当前配置文件放入剪贴板（支持粘贴到文件夹或输入框）"""
+        if not self._current_config_path or not os.path.isfile(self._current_config_path):
+            QMessageBox.information(self, "提示", "当前没有已加载的配置文件。")
+            return
+        fp = self._current_config_path
+        mime = QMimeData()
+        mime.setUrls([QUrl.fromLocalFile(fp)])
+        mime.setText(fp)
+        QApplication.clipboard().setMimeData(mime)
+        self.ui.statusbar.showMessage(f"已复制当前文件: {fp}", 5000)
 
     # ------------------------------------------------------------------ #
     #  设备变更时同步配置引用给屏蔽对话框

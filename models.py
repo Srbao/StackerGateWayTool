@@ -37,7 +37,9 @@ class SideConfig:
         self.ip_mirror = False
         self.ipmap_mode = 1
         self.column_base = 1
-        self.colum_map_mode = 0
+        self.colum_map_mode = 0  # 列映射模式 0-列号连续 1-插入工装架子(跳空列)
+        self.insert_colum_idx = 0  # colum_map_mode非0有效: 跳空首列列号
+        self.insert_colum_num = 0  # colum_map_mode非0有效: 跳空列数量
         self._manual_base_ip: str = ""
         self._host_ip: str = ""
 
@@ -120,6 +122,7 @@ class GlobalConfig:
         self.rgv_cfg_mode = 0
         self.rs485_0 = 3
         self.rs485_1 = 3
+        self.issync_stacker_reg = 0  # 是否同步从 stacker 获得的信号 0-不同步 1-同步
         self.mask_iobrd_idxs: list[int] = []  # 被屏蔽的 IO 板全局索引列表
 
     @property
